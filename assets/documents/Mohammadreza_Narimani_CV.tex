@@ -1,125 +1,175 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=0.75in]{geometry}
+\usepackage[margin=0.7in]{geometry}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=linkblue,
-    urlcolor=linkblue,
-    citecolor=linkblue
-}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{tcolorbox}
 \usepackage{fontawesome5}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{lmodern}
-\usepackage[T1]{fontenc}
 \usepackage{needspace}
-\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+% One consistent Times font family throughout
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{tikz}
 
-% UC Davis Colors
-\definecolor{ucdavisblue}{RGB}{0,78,146}
-\definecolor{ucdavisgold}{RGB}{255,191,0}
-\definecolor{ucdavisgolddark}{RGB}{204,153,0}
-\definecolor{lightgray}{RGB}{248,249,250}
-\definecolor{darkgray}{RGB}{75,85,99}
-\definecolor{green}{RGB}{34,197,94}
-\definecolor{linkblue}{RGB}{0,102,204}
+% Official UC Davis brand colors
+\definecolor{aggieblue}{HTML}{022851}
+\definecolor{aggiegold}{HTML}{FFBF00}
+\definecolor{unitblue}{HTML}{003A70}
+\definecolor{ink}{HTML}{1A2332}
+\definecolor{muted}{HTML}{4A5568}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{softnavy}{HTML}{EEF3F8}
 
-% Header and footer
+\hypersetup{
+    colorlinks=true,
+    linkcolor=unitblue,
+    urlcolor=unitblue,
+    citecolor=unitblue
+}
+
+% Make every hyperlink italic + underlined so it is clearly clickable
+\let\orighref\href
+\renewcommand{\href}[2]{\textit{\underline{\orighref{#1}{#2}}}}
+
+% Header / footer
 \setlength{\headheight}{15pt}
-\addtolength{\topmargin}{-3pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\textcolor{ucdavisblue}{\textbf{Mohammadreza Narimani - Curriculum Vitae}}}
-\fancyhead[R]{\textcolor{ucdavisblue}{UC Davis}}
-\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{aggieblue!35}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\color{muted}Mohammadreza Narimani}
+\fancyhead[R]{\footnotesize\color{aggieblue}\textbf{UC Davis}}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\fancyfoot[R]{\footnotesize\color{muted}Curriculum Vitae}
 
-% Title formatting
-\titleformat{\section}{\Large\bfseries\color{ucdavisblue}}{}{0em}{}[\titlerule]
-\titleformat{\subsection}{\large\bfseries\color{ucdavisblue}}{}{0em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\color{darkgray}}{}{0em}{}
+% Keep section/subsection headers with following content (no orphan titles)
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
 
-% Custom boxes
-\newtcolorbox{contactbox}{
-    colback=ucdavisgold!20,
-    colframe=ucdavisblue,
-    boxrule=2pt,
-    arc=5pt,
-    left=15pt,
-    right=15pt,
-    top=15pt,
-    bottom=15pt
+% Section: Times navy + gold rule
+\titleformat{\section}
+  {\Needspace{7\baselineskip}\large\bfseries\color{aggieblue}\raggedright}
+  {}{0em}{\MakeUppercase}
+  [{\vspace{0.18em}\nobreak\color{aggiegold}\rule{\textwidth}{2.5pt}\nobreak\vspace{0.35em}\nobreak}]
+\titlespacing*{\section}{0pt}{1.25em}{0.45em}
+
+\titleformat{\subsection}
+  {\Needspace{4\baselineskip}\normalsize\bfseries\color{ink}\raggedright}
+  {}{0em}{}
+  [\nobreak]
+\titlespacing*{\subsection}{0pt}{0.75em}{0.25em}
+
+% Lists (justified body text)
+\setlist[itemize]{leftmargin=1.15em, itemsep=0.22em, parsep=0pt, topsep=0.3em, before={\justifying}}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=0.4em, parsep=0pt, topsep=0.35em, before={\justifying}}
+
+\newcommand{\daterange}[1]{\textcolor{unitblue}{\textbf{#1}}}
+\newcommand{\gpa}[1]{\textcolor{aggieblue}{\textbf{#1}}}
+\newcommand{\role}[2]{\noindent\textbf{#1}\hfill\daterange{#2}\par}
+
+% Compact skill row (justified value text, no first-line indent)
+\newcommand{\skillrow}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.20\textwidth}\raggedright\textbf{\color{aggieblue}#1}\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.76\textwidth}%
+    \setlength{\parindent}{0pt}%
+    \justifying\color{ink}\noindent #2%
+  \end{minipage}%
+  \par\vspace{0.45em}%
 }
-
-\newtcolorbox{skillbox}{
-    colback=ucdavisblue!10,
-    colframe=ucdavisblue,
-    boxrule=1pt,
-    arc=3pt,
-    left=10pt,
-    right=10pt,
-    top=8pt,
-    bottom=8pt
-}
-
-% Custom list styles
-\setlist[itemize]{leftmargin=15pt, itemsep=3pt, parsep=2pt}
-\setlist[enumerate]{leftmargin=15pt, itemsep=4pt, parsep=2pt}
 
 \begin{document}
-\sloppy
+\fussy
+\justifying
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\thispagestyle{fancy}
 
-% Header Section
-\begin{center}
-    {\Huge\bfseries\color{ucdavisblue} Mohammadreza Narimani}\\[0.2cm]
-    {\large\color{darkgray} Artificial Intelligence | Computer Vision | Digital Agriculture | Precision Sensing Systems}\\[0.3cm]
-    {\Large\color{darkgray} PhD Candidate in Biological Systems Engineering}\\[0.2cm]
-    {\large\color{darkgray} University of California, Davis}\\[0.2cm]
-    {\normalsize\color{darkgray} Biological and Agricultural Engineering Department}\\[0.2cm]
-    {\normalsize\color{darkgray} California, US}\\[0.5cm]
-\end{center}
+% ========== HEADER ==========
+\noindent
+\begin{minipage}[c]{0.15\textwidth}
+\centering
+\includegraphics[width=2.05cm]{logos/Digital_Ag_Lab_Logo.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.66\textwidth}
+\centering
+{\fontsize{24}{28}\selectfont\bfseries\color{aggieblue} Mohammadreza Narimani}\\[0.32em]
+{\color{aggiegold}\rule{0.62\linewidth}{2.5pt}}\;{\color{aggieblue}\rule{0.10\linewidth}{2.5pt}}\\[0.38em]
+{\large\color{unitblue} Ph.D.\ Candidate $\cdot$ Biological Systems Engineering}\\[0.18em]
+{\normalsize\color{muted} University of California, Davis}\\[0.1em]
+{\normalsize\color{muted} Biological \& Agricultural Engineering}\\[0.22em]
+{\small\color{aggieblue} Artificial Intelligence $\cdot$ Computer Vision $\cdot$ Digital Agriculture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.15\textwidth}
+\centering
+\includegraphics[width=2.05cm]{logos/UC_Davis_Seal.png}
+\end{minipage}
 
-\begin{contactbox}
-\begin{center}
-\begin{tabular}{ll}
-\textbf{\faGlobe\ Website:} & \href{https://mohammadrezanarimaniucdavis.github.io/}{\underline{mohammadrezanarimaniucdavis.github.io}} \\
-\textbf{\faGithub\ GitHub:} & \href{https://github.com/MohammadrezaNarimaniUCDavis}{\underline{MohammadrezaNarimaniUCDavis}} \\
-\textbf{\faGraduationCap\ Scholar:} & \href{https://scholar.google.com/citations?user=BV95fNoAAAAJ}{\underline{Google Scholar Profile}} \\
-\textbf{\faEnvelope\ Email:} & mnarimani@ucdavis.edu \\
-\textbf{\faEnvelope\ Personal:} & narimanimohammadreza@gmail.com
-\end{tabular}
-\end{center}
-\end{contactbox}
+\vspace{0.45em}
+\noindent
+\begin{tikzpicture}
+\node[
+  fill=softnavy,
+  inner xsep=10pt,
+  inner ysep=7pt,
+  text width=\dimexpr\textwidth-20pt\relax,
+  align=center,
+  anchor=north west,
+  font=\small,
+  draw=aggiegold,
+  line width=1.6pt
+] (contactbar) at (0,0) {%
+  \faGlobe~\href{https://mohammadrezanarimaniucdavis.github.io/}{Website}
+  \;\;$\vert$\;\;
+  \faGithub~\href{https://github.com/MohammadrezaNarimaniUCDavis}{GitHub}
+  \;\;$\vert$\;\;
+  \faGraduationCap~\href{https://scholar.google.com/citations?user=BV95fNoAAAAJ}{Google Scholar}
+  \;\;$\vert$\;\;
+  \faEnvelope~\href{mailto:mnarimani@ucdavis.edu}{mnarimani@ucdavis.edu}
+  \;\;$\vert$\;\;
+  \faEnvelope~\href{mailto:narimanimohammadreza@gmail.com}{Personal email}%
+};
+\end{tikzpicture}
 
-\vspace{0.3cm}
+\vspace{0.55em}
 
-% Research Interests
 \section{Research Interests}
-Remote Sensing of Agriculture and Environment • Earth Observation • Digital Agriculture • Machine Learning • Computer Vision • Precision Agriculture • Hyperspectral Imaging • LiDAR • Satellite Data Analysis • IoT Systems • Plant Phenotyping • 3D Radiative Transfer Modeling • Wildfire Detection
+\begin{justify}
+\small Remote Sensing of Agriculture and Environment $\cdot$ Earth Observation $\cdot$ Digital Agriculture $\cdot$ Machine Learning $\cdot$ Computer Vision $\cdot$ Precision Agriculture $\cdot$ Hyperspectral Imaging $\cdot$ LiDAR $\cdot$ Satellite Data Analysis $\cdot$ IoT Systems $\cdot$ Plant Phenotyping $\cdot$ 3D Radiative Transfer Modeling $\cdot$ Wildfire Detection
+\end{justify}
 
-% Education
 \section{Education}
 
-\subsection{\texorpdfstring{Ph.D. Candidate of Biological Systems Engineering \hfill 2022--Present}{Ph.D. Candidate of Biological Systems Engineering (2022--Present)}}
-\textbf{University of California, Davis, US} \hfill \textcolor{ucdavisgolddark}{\textbf{GPA: 4.0/4.0}}\\
+\subsection{\texorpdfstring{Ph.D.\ Candidate, Biological Systems Engineering \hfill 2022--Present}{Ph.D. Candidate, Biological Systems Engineering (2022--Present)}}
+\textbf{University of California, Davis, US} \hfill \gpa{GPA: 4.0/4.0}\\
 \textit{Thesis:} AI-Driven Remote Sensing and Spectral Modeling for Advanced Monitoring of Tomato Crops\\
-\textit{Advisors:} Prof. Alireza Pourreza, Prof. Ali Moghimi
+\textit{Advisors:} Prof.\ Alireza Pourreza, Prof.\ Ali Moghimi
 
-\subsection{\texorpdfstring{M.Sc. of Biosystem Mechanical Engineering \hfill 2019--2021}{M.Sc. of Biosystem Mechanical Engineering (2019--2021)}}
-\textbf{University of Tehran, Iran} \hfill \textcolor{ucdavisgolddark}{\textbf{GPA: 4.0/4.0 (First Rank)}}\\
+\subsection{\texorpdfstring{M.Sc., Biosystem Mechanical Engineering \hfill 2019--2021}{M.Sc., Biosystem Mechanical Engineering (2019--2021)}}
+\textbf{University of Tehran, Iran} \hfill \gpa{GPA: 4.0/4.0 (First Rank)}\\
 \textit{Thesis:} Designing and Manufacturing an Experimental Smart Greenhouse for High-Throughput Stress Phenotyping and Plant Disease Detection by Implementing Internet of Things System and Machine Learning
 
-\subsection{\texorpdfstring{B.Sc. of Biosystem Mechanical Engineering \hfill 2015--2019}{B.Sc. of Biosystem Mechanical Engineering (2015--2019)}}
-\textbf{University of Tehran, Iran} \hfill \textcolor{ucdavisgolddark}{\textbf{GPA: 4.0/4.0 (First Rank)}}\\
+\subsection{\texorpdfstring{B.Sc., Biosystem Mechanical Engineering \hfill 2015--2019}{B.Sc., Biosystem Mechanical Engineering (2015--2019)}}
+\textbf{University of Tehran, Iran} \hfill \gpa{GPA: 4.0/4.0 (First Rank)}\\
 \textit{Thesis:} Design and construction of electric turning machine for urban agriculture
 
-% Research Experience
 \section{Research Experience}
 
 \subsection{\texorpdfstring{Research Assistant \hfill 2022--Present}{Research Assistant (2022--Present)}}
@@ -143,116 +193,86 @@ Remote Sensing of Agriculture and Environment • Earth Observation • Digital 
     \item Designing strawberry harvester robot
 \end{itemize}
 
-
-
 \subsection{\texorpdfstring{Internship \hfill 2017--2022}{Internship (2017--2022)}}
 \textbf{Agricultural Engineering Research Institute of Iran (AERI)}
 
-% Skills
 \section{Technical Skills}
 
-\begin{skillbox}
-\textbf{Remote Sensing Tools:} Sentinel-2, Landsat-9, EMIT, ECOSTRESS, DJI Phantom 4 Multispectral, Aerial Pika-L Hyperspectral Sensor, Aerial Phoenix LiDAR Systems
-\end{skillbox}
+\vspace{0.15em}
+\skillrow{Remote Sensing}{Sentinel-2, Landsat-9, EMIT, ECOSTRESS, DJI Phantom 4 Multispectral, Aerial Pika-L Hyperspectral Sensor, Aerial Phoenix LiDAR Systems}
+\skillrow{Programming}{Python, R, MATLAB, C++}
+\skillrow{AWS}{Lambda, S3, App Runner, API Gateway, EC2, Elastic Container Registry, SageMaker, Bedrock, IAM, CloudFormation, CloudWatch}
+\skillrow{Techniques}{Computer Vision, Image Processing, Web App Development, Internet of Things, Robotics}
+\skillrow{Libraries}{Keras, TensorFlow, PyTorch, scikit-learn, geemap, rasterio, gdal, pandas, NumPy, OpenCV, PlantCV, scikit-image}
+\skillrow{GIS}{ArcGIS, QGIS, Google Earth Engine, ENVI, Pix4D, Resonon, Spatial Explorer, Microstation, Terrasolid}
+\skillrow{CAD / CAE}{CATIA, SolidWorks, AutoCAD, Abaqus, Ansys, Keyshot}
 
-\begin{skillbox}
-\textbf{Programming Languages:} Python, R, MATLAB, C++
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{Amazon Web Services:} Lambda, S3, App Runner, API Gateway, EC2, Elastic Container Registry, SageMaker, Bedrock, IAM, CloudFormation, CloudWatch
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{Techniques:} Computer Vision, Image Processing, Web App Development, Internet of Things, Robotics
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{Prominent Libraries:} Keras, TensorFlow, PyTorch, scikit-learn, geemap, rasterio, gdal, pandas, NumPy, OpenCV, PlantCV, scikit-image
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{GIS:} ArcGIS, QGIS, Google Earth Engine, ENVI, Pix4D, Resonon, Spatial Explorer, Microstation, Terrasolid
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{Computer-Aided Design and Engineering:} CATIA, SolidWorks, AutoCAD, Abaqus, Ansys, Keyshot
-\end{skillbox}
-
-% Artificial Intelligence (dedicated section)
 \section{Artificial Intelligence}
 
-\begin{skillbox}
-\textbf{Deep Learning:} Instance segmentation (Mask R-CNN, YOLO, SAM); semantic segmentation of images (U-Net, FCN, SegNet, DeepLab); image classification and object detection; frameworks: PyTorch, TensorFlow, Keras
-\end{skillbox}
+\skillrow{Deep Learning}{Instance segmentation (Mask R-CNN, YOLO, SAM); semantic segmentation (U-Net, FCN, SegNet, DeepLab); image classification and object detection; PyTorch, TensorFlow, Keras}
+\skillrow{Machine Learning}{Regression (linear, polynomial, ridge, LASSO, Gaussian process); classification (Random Forest, SVM, XGBoost, logistic regression, k-NN, decision trees, gradient boosting); model selection and validation; scikit-learn}
+\skillrow{LLMs}{GPT-4, Claude (Anthropic), Llama (Meta), Amazon Bedrock, Kiro; prompt engineering, RAG, API integration and deployment}
 
-\begin{skillbox}
-\textbf{Machine Learning:} Regression (linear, polynomial, ridge, LASSO, Gaussian process); classification (Random Forest, SVM, XGBoost, logistic regression, k-NN, decision trees, gradient boosting); model selection and validation; scikit-learn
-\end{skillbox}
-
-\begin{skillbox}
-\textbf{Large Language Models (LLMs):} GPT-4, Claude (Anthropic), Llama (Meta), Amazon Bedrock, Kiro; prompt engineering, RAG (retrieval-augmented generation), API integration and deployment
-\end{skillbox}
-
-% Publications
 \section{Journal Publications}
 
 \begin{enumerate}
-\item Mitra, S., \textbf{Narimani, M.R.}, Farajpoor, P. (2026). A Sentinel-2 Benchmark Dataset for Deep-Learning Active-Fire Segmentation Across 25 California Wildfires, July 2020--August 2026. \textit{Data in Brief}, 113357. \href{https://doi.org/10.1016/j.dib.2026.113357}{\underline{DOI Link}}
+\item Mitra, S., \textbf{Narimani, M.R.}, Farajpoor, P. (2026). A Sentinel-2 Benchmark Dataset for Deep-Learning Active-Fire Segmentation Across 25 California Wildfires, July 2020--August 2026. \textit{Data in Brief}, 113357. \href{https://doi.org/10.1016/j.dib.2026.113357}{DOI}
 
-\item Farajpoor, P., \textbf{Narimani, M.R.} (2026). Explainable GeoAI for Urban Wildfire Structure Loss: Vegetation and Built Environment in the 2025 Palisades Fire. \textit{Frontiers in Sustainability}, 7, 1975724. \href{https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2026.1975724/full}{\underline{DOI Link}}
+\item Aggarwal, K., \textbf{Narimani, M.}, Pourreza, A., Farajpoor, P., Diaz-Ramirez, J.N. (2026). Multispectral and structural UAV metrics detect deficit-irrigation responses after canopy establishment in cantaloupe. \textit{Frontiers in Sustainable Food Systems}, 10, 1971112. \href{https://doi.org/10.3389/fsufs.2026.1971112}{DOI}
 
-\item Farajpoor, P., \textbf{Narimani, M.R.} (2026). From Wildfire Severity to Snow Persistence: A Multisource GeoAI Study of the 2020 Creek Fire. \textit{Frontiers in Forests and Global Change}, 9, 2016172. \href{https://doi.org/10.3389/ffgc.2026.2016172}{\underline{DOI Link}}
+\item Farajpoor, P., \textbf{Narimani, M.R.} (2026). Explainable GeoAI for Urban Wildfire Structure Loss: Vegetation and Built Environment in the 2025 Palisades Fire. \textit{Frontiers in Sustainability}, 7, 1975724. \href{https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2026.1975724/full}{DOI}
 
-\item Farajpoor, P., Ardebili Pour, M., Ghiasi, M.B., \textbf{Narimani, M.R.} (2026). Multisource Remote Sensing and Geospatial Analysis of Vineyard Wildfire Impacts and Exposure: The 2019 Kincade Fire. \textit{Frontiers in Sustainability}, 7, 1997548. \href{https://doi.org/10.3389/frsus.2026.1997548}{\underline{DOI Link}}
+\item Farajpoor, P., \textbf{Narimani, M.R.} (2026). From Wildfire Severity to Snow Persistence: A Multisource GeoAI Study of the 2020 Creek Fire. \textit{Frontiers in Forests and Global Change}, 9, 2016172. \href{https://doi.org/10.3389/ffgc.2026.2016172}{DOI}
 
-\item \textbf{Narimani, M.R.}, Mitra, S., Farajpoor, P. (2026). From crown candidates to neighborhood screening: integrating optical GeoAI and spatial modeling for urban-canopy assessment in Davis, California. \textit{arXiv preprint}. \href{https://arxiv.org/abs/2608.13856}{\underline{DOI Link}}
+\item Farajpoor, P., Ardebili Pour, M., Ghiasi, M.B., \textbf{Narimani, M.R.} (2026). Multisource Remote Sensing and Geospatial Analysis of Vineyard Wildfire Impacts and Exposure: The 2019 Kincade Fire. \textit{Frontiers in Sustainability}, 7, 1997548. \href{https://doi.org/10.3389/frsus.2026.1997548}{DOI}
 
-\item \textbf{Narimani, M.R.}, Anand, V., Farajpoor, P. (2026). Farmland Extent and Visible Boundary Mapping from 1 m NAIP Imagery Using Residual U-Net and Text-Prompted SAM 3 Refinement. \textit{arXiv preprint}. \href{https://arxiv.org/abs/2607.21881}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Mitra, S., Farajpoor, P. (2026). From crown candidates to neighborhood screening: integrating optical GeoAI and spatial modeling for urban-canopy assessment in Davis, California. \textit{arXiv preprint}. \href{https://arxiv.org/abs/2608.13856}{DOI}
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Farajpoor, P. (2026). Mapping Tomato Cropping Systems in California Using AlphaEarth Geospatial Embeddings and Deep Learning Analysis. \textit{2026 ASABE Annual International Meeting}, Paper No.\ 2600545. \href{https://arxiv.org/abs/2605.21804}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Anand, V., Farajpoor, P. (2026). Farmland Extent and Visible Boundary Mapping from 1 m NAIP Imagery Using Residual U-Net and Text-Prompted SAM 3 Refinement. \textit{arXiv preprint}. \href{https://arxiv.org/abs/2607.21881}{DOI}
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P. (2026). Sentinel-2 for Crop Yield Estimation: A Systematic Review. \textit{Smart Agricultural Technology}, 14, 102405. \href{https://doi.org/10.1016/j.atech.2026.102405}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Farajpoor, P. (2026). Mapping Tomato Cropping Systems in California Using AlphaEarth Geospatial Embeddings and Deep Learning Analysis. \textit{2026 ASABE Annual International Meeting}, Paper No.\ 2600545. \href{https://arxiv.org/abs/2605.21804}{DOI}
 
-\item Farajpoor, P., Pourreza, A., \textbf{Narimani, M.R.}, El‐Kereamy, A., Fidelibus, M. (2025). Multi-Trait Spectral Modeling for Estimating Grapevine Leaf Traits and Nutrients. \textit{Plant Phenomics}. \href{https://www.sciencedirect.com/science/article/pii/S2643651525001487}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P. (2026). Sentinel-2 for Crop Yield Estimation: A Systematic Review. \textit{Smart Agricultural Technology}, 14, 102405. \href{https://doi.org/10.1016/j.atech.2026.102405}{DOI}
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Early Detection of Branched Broomrape (Phelipanche Ramosa) Infestation in Tomato Crops by Using Leaf Spectral Analysis and Machine Learning. \textit{IFAC-PapersOnLine}. \href{https://www.sciencedirect.com/science/article/pii/S2405896325024711}{\underline{DOI Link}}
+\item Farajpoor, P., Pourreza, A., \textbf{Narimani, M.R.}, El‐Kereamy, A., Fidelibus, M. (2025). Multi-Trait Spectral Modeling for Estimating Grapevine Leaf Traits and Nutrients. \textit{Plant Phenomics}. \href{https://www.sciencedirect.com/science/article/pii/S2643651525001487}{DOI}
 
-\item Alimardani, R., Adedeji, A.A., \textbf{Narimani, M.R.} (2025). A Review of IoT Applications in Food Processing and Related Fields. \textit{Journal of Food Processing and Preservation}. \href{https://onlinelibrary.wiley.com/doi/full/10.1155/jfpp/3064441}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Early Detection of Branched Broomrape (Phelipanche Ramosa) Infestation in Tomato Crops by Using Leaf Spectral Analysis and Machine Learning. \textit{IFAC-PapersOnLine}. \href{https://www.sciencedirect.com/science/article/pii/S2405896325024711}{DOI}
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Branched broomrape detection in tomato farms using satellite imagery and time-series analysis. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3059998}{\underline{DOI Link}}
+\item Alimardani, R., Adedeji, A.A., \textbf{Narimani, M.R.} (2025). A Review of IoT Applications in Food Processing and Related Fields. \textit{Journal of Food Processing and Preservation}. \href{https://onlinelibrary.wiley.com/doi/full/10.1155/jfpp/3064441}{DOI}
 
-\item Farajpoor, P., Pourreza, A., \textbf{Narimani, M.R.}, El‐Kereamy, A., Fidelibus, M. (2025). Leaf spectral reflectance prediction using multihead attention neural networks. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3061298}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Branched broomrape detection in tomato farms using satellite imagery and time-series analysis. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3059998}{DOI}
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Mesgaran, B., Farajpoor, P., Jafarbiglu, H. (2024). Drone-based multispectral imaging and deep learning for timely detection of branched broomrape in tomato farms. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3021219}{\underline{DOI Link}}
+\item Farajpoor, P., Pourreza, A., \textbf{Narimani, M.R.}, El‐Kereamy, A., Fidelibus, M. (2025). Leaf spectral reflectance prediction using multihead attention neural networks. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3061298}{DOI}
 
-\item Akpenpuun, T.D., Ogunlowo, Q.O., Na, W.H., Dutta, P., Rabiu, A., Adesanya, M.A., \textbf{Narimani, M.R.}, et al. (2024). Dynamic neural network modeling of thermal environments of two adjacent single-span greenhouses. \textit{Journal of Agricultural Engineering}. \href{https://doi.org/10.4081/jae.2024.1563}{\underline{DOI Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Mesgaran, B., Farajpoor, P., Jafarbiglu, H. (2024). Drone-based multispectral imaging and deep learning for timely detection of branched broomrape in tomato farms. \textit{SPIE Defense + Commercial Sensing}. \href{https://doi.org/10.1117/12.3021219}{DOI}
 
-\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.} (2024). Adaptive Canopy Segmentation Using Seam Detection in LiDAR-Derived Surface Models. \textit{SSRN preprint}. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7194628}{\underline{Publication Link}}
+\item Akpenpuun, T.D., Ogunlowo, Q.O., Na, W.H., Dutta, P., Rabiu, A., Adesanya, M.A., \textbf{Narimani, M.R.}, et al. (2024). Dynamic neural network modeling of thermal environments of two adjacent single-span greenhouses. \textit{Journal of Agricultural Engineering}. \href{https://doi.org/10.4081/jae.2024.1563}{DOI}
 
-\item \textbf{Narimani, M.R.}, Hajiahmad, A., Moghimi, A., Alimardani, R., Rafiee, S., Mirzabe, A.H. (2021). Developing an aeroponic smart experimental greenhouse for controlling irrigation and plant disease detection using deep learning and IoT. \textit{ASABE Annual International Meeting}, Paper No.\ 2101252. \href{https://elibrary.asabe.org/abstract.asp?aid=52586}{\underline{Publication Link}}
+\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.} (2024). Adaptive Canopy Segmentation Using Seam Detection in LiDAR-Derived Surface Models. \textit{SSRN preprint}. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7194628}{Link}
 
-\item Elyasi, M., Kianmehr, M.H., \textbf{Narimani, M.R.}, Amiri, H. (2018). Designing and Manufacturing Electrical Turner for Urban Agriculture. \textit{First National Conference of Urban Agriculture}, 1(1), 247--261. \href{https://civilica.com/doc/838593/}{\underline{Publication Link}}
+\item \textbf{Narimani, M.R.}, Hajiahmad, A., Moghimi, A., Alimardani, R., Rafiee, S., Mirzabe, A.H. (2021). Developing an aeroponic smart experimental greenhouse for controlling irrigation and plant disease detection using deep learning and IoT. \textit{ASABE Annual International Meeting}, Paper No.\ 2101252. \href{https://elibrary.asabe.org/abstract.asp?aid=52586}{Link}
 
-\item Moghadam, S., Alimardani, R., \textbf{Narimani, M.R.}, Moghimi, A. (2026). Internet of Things and Artificial Intelligence for smart agriculture: a systematic mapping review of sensors, platforms, connectivity, and machine learning applications (2014-2024). \textit{AgriRxiv}. \href{https://www.cabidigitallibrary.org/doi/abs/10.31220/agriRxiv.2026.00392}{\underline{DOI Link}}
+\item Elyasi, M., Kianmehr, M.H., \textbf{Narimani, M.R.}, Amiri, H. (2018). Designing and Manufacturing Electrical Turner for Urban Agriculture. \textit{First National Conference of Urban Agriculture}, 1(1), 247--261. \href{https://civilica.com/doc/838593/}{Link}
+
+\item Moghadam, S., Alimardani, R., \textbf{Narimani, M.R.}, Moghimi, A. (2026). Internet of Things and Artificial Intelligence for smart agriculture: a systematic mapping review of sensors, platforms, connectivity, and machine learning applications (2014-2024). \textit{AgriRxiv}. \href{https://www.cabidigitallibrary.org/doi/abs/10.31220/agriRxiv.2026.00392}{DOI}
 \end{enumerate}
 
 \section{Conference Presentations}
 
 \begin{enumerate}
-\item \textbf{Narimani, M.R.}, et al. (2025). Early Detection of Branched Broomrape Infestation in Tomato Crops. \textit{8th IFAC Conference on Sensing, Control and Automation Technologies for Agriculture}. \href{https://ifac.papercept.net/conferences/conferences/AGRI25/program/AGRI25_ContentListWeb_1.html\#weds2tb_03}{\underline{Conference Link}}
+\item \textbf{Narimani, M.R.}, et al. (2025). Early Detection of Branched Broomrape Infestation in Tomato Crops. \textit{8th IFAC Conference on Sensing, Control and Automation Technologies for Agriculture}. \href{https://ifac.papercept.net/conferences/conferences/AGRI25/program/AGRI25_ContentListWeb_1.html\#weds2tb_03}{Link}
 
-\item \textbf{Narimani, M.R.}, et al. (2024). Drone-based multispectral imaging and deep learning for timely detection of branched broomrape. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13053/1305304/Drone-based-multispectral-imaging-and-deep-learning-for-timely-detection/10.1117/12.3021219.full}{\underline{Presentation Link}}
+\item \textbf{Narimani, M.R.}, et al. (2024). Drone-based multispectral imaging and deep learning for timely detection of branched broomrape. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13053/1305304/Drone-based-multispectral-imaging-and-deep-learning-for-timely-detection/10.1117/12.3021219.full}{Link}
 
 \item \textbf{Narimani, M.R.}, et al. (2024). Early Detection of Branched Broomrape in Tomato by Hyperspectral Sensing. \textit{ASABE 2024}.
 
-\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.}, Sanden, B., Marino, G., Culumber, M., Mehata, M., Ferguson, L. (2024). Determining the best irrigation strategy for pistachio orchards with saline water and soil. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/PC13053/PC1305301/Determining-the-best-irrigation-strategy-for-pistachio-orchards-with-saline/10.1117/12.3021227.full}{\underline{Presentation Link}}
+\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.}, Sanden, B., Marino, G., Culumber, M., Mehata, M., Ferguson, L. (2024). Determining the best irrigation strategy for pistachio orchards with saline water and soil. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/PC13053/PC1305301/Determining-the-best-irrigation-strategy-for-pistachio-orchards-with-saline/10.1117/12.3021227.full}{Link}
 
-\item \textbf{Narimani, M.R.}, et al. (2024). Remote Sensing of Branched Broomrape in Tomato. \textit{65th Weed Day, UC Davis}. \href{https://wric.ucdavis.edu/events/weed_day_2024.html}{\underline{Event Link}}
+\item \textbf{Narimani, M.R.}, et al. (2024). Remote Sensing of Branched Broomrape in Tomato. \textit{65th Weed Day, UC Davis}. \href{https://wric.ucdavis.edu/events/weed_day_2024.html}{Link}
 
-\item \textbf{Narimani, M.R.}, et al. (2023). Wildfire Detection and Monitoring Using Satellite Imagery and Deep Learning. \textit{ASABE 2023}. \href{https://www.asabe.org/Portals/0/Events/2023\%20AIM/Tech.Schd.wPres.pdf}{\underline{Schedule Link}}
+\item \textbf{Narimani, M.R.}, et al. (2023). Wildfire Detection and Monitoring Using Satellite Imagery and Deep Learning. \textit{ASABE 2023}. \href{https://www.asabe.org/Portals/0/Events/2023\%20AIM/Tech.Schd.wPres.pdf}{Link}
 
-\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.}, Williams, D., Ferguson, L. (2023). Determining the best irrigation practices for pistachio orchards with saline water and soil. \textit{ASABE 2023}. \href{https://www.asabe.org/Portals/0/Events/2023\%20AIM/Tech.Schd.wPres.pdf}{\underline{Schedule Link}}
+\item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.}, Williams, D., Ferguson, L. (2023). Determining the best irrigation practices for pistachio orchards with saline water and soil. \textit{ASABE 2023}. \href{https://www.asabe.org/Portals/0/Events/2023\%20AIM/Tech.Schd.wPres.pdf}{Link}
 
 \item \textbf{Narimani, M.R.}, Hajiahmad, A., Moghimi, A., Alimardani, R., Rafiee, S., Mirzabe, A.H. (2021). Developing an aeroponic smart experimental greenhouse for controlling irrigation and plant disease detection using deep learning and IoT. \textit{ASABE 2021}.
 \end{enumerate}
@@ -260,133 +280,128 @@ Remote Sensing of Agriculture and Environment • Earth Observation • Digital 
 \section{Conference Posters}
 
 \begin{enumerate}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Farajpoor, P. (2026). Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields. \textit{AGU Annual Meeting 2026}.
+
 \item \textbf{Narimani, M.R.}, Pourreza, A., Farajpoor, P. (2026). Mapping Tomato Cropping Systems in California Using AlphaEarth Geospatial Embeddings and Deep Learning Analysis. \textit{ASABE Annual International Meeting, Indianapolis, IN}.
 
 \item Farajpoor, P., Pourreza, A., \textbf{Narimani, M.R.} (2025). Domain Adaptation Approaches to Improve Leaf Trait Estimation by Reducing Error Propagation in Hybrid Modeling. \textit{AGU 2025}.
 
-\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Branched broomrape detection in tomato farms using satellite imagery and time-series analysis. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13475/134750V/Leaf-spectral-reflectance-prediction-using-multihead-attention-neural-networks/10.1117/12.3061298.short}{\underline{Poster Link}}
+\item \textbf{Narimani, M.R.}, Pourreza, A., Moghimi, A., Farajpoor, P., Jafarbiglu, H., Mesgaran, B. (2025). Branched broomrape detection in tomato farms using satellite imagery and time-series analysis. \textit{SPIE Defense + Commercial Sensing}. \href{https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13475/134750V/Leaf-spectral-reflectance-prediction-using-multihead-attention-neural-networks/10.1117/12.3061298.short}{Link}
 
 \item Jafarbiglu, H., Pourreza, A., \textbf{Narimani, M.R.}, Bailey, J., Taylor, G. (2024). Seam Carving for Tree Segmentation in Dense Tree Farms. \textit{ASABE 2024}.
 
 \item \textbf{Narimani, M.R.}, Hajiahmad, A., Moghimi, A., Alimardani, R., Rafiee, S., Mirzabe, A.H. (2021). Developing an aeroponic smart experimental greenhouse for controlling irrigation and plant disease detection using deep learning and IoT. \textit{ASABE 2021}.
 \end{enumerate}
 
-% Teaching Experience
 \section{Teaching Experience}
 
-\noindent\textbf{Teaching Assistant, University of California, Davis} \hfill 2022--Present
+\role{Teaching Assistant, University of California, Davis}{2022--Present}
 \begin{itemize}
-    \item Applied Statistics in Agricultural Sciences \href{https://mohammadrezanarimaniucdavis.github.io/PLS120-Statistics-Lab-Materials/}{\underline{Lab Materials}}
-    \item Environmental Analysis Using GIS \href{https://geoailab.ucdavis.edu/}{\underline{Lab Materials}}
+    \item Applied Statistics in Agricultural Sciences \href{https://mohammadrezanarimaniucdavis.github.io/PLS120-Statistics-Lab-Materials/}{Lab Materials}
+    \item Environmental Analysis Using GIS \href{https://geoailab.ucdavis.edu/}{Lab Materials}
     \item Environmental Monitoring
     \item Introduction to Unmanned Aerial Systems for Agriculture \& Environmental Science
-    \item Communications and Computing Technology (IoT in Ag) \href{https://mohammadrezanarimaniucdavis.github.io/TAE30-IoT-Lab-Materials/}{\underline{Lab Materials}}
+    \item Communications and Computing Technology (IoT in Ag) \href{https://mohammadrezanarimaniucdavis.github.io/TAE30-IoT-Lab-Materials/}{Lab Materials}
 \end{itemize}
 
-\noindent\textbf{Teaching Assistant, University of Tehran, Iran} \hfill 2016--2022
+\role{Teaching Assistant, University of Tehran, Iran}{2016--2022}
 \begin{itemize}
     \item Programming with Python and MATLAB
     \item Computer Vision and Artificial Intelligence
     \item Industrial drawing with CATIA, SolidWorks and AutoCAD
 \end{itemize}
 
-\noindent\textbf{Teaching Physics, Bonyad Amoozeshi Ghalamchi} \hfill 2014--2016
+\role{Teaching Physics, Bonyad Amoozeshi Ghalamchi}{2014--2016}
 
-% Awards and Honors
 \section{Awards and Honors}
 
 \begin{itemize}
-    \item First Rank, Excellence in Specialty Crops Award, Farm Robotics Challenge (Selected from 96 global teams) \hfill 2026
-    \item ASABE Student Oral/Poster First Ranked Presentation Award, Plant, Animal, and Facility Systems (PAFS) Technical Community, ASABE Annual International Meeting \hfill 2026
-    \item Ernest E. Hill Memorial Graduate Fellowship, UC Davis \hfill 2026--2027
-    \item Walter Rosenberg Research Fellowship (GBSE Fellowship), UC Davis \hfill 2026
-    \item Future Undergraduate Science Educators (FUSE) Program Scholarship \hfill 2025--Present
-    \item Best Presentation Award, ASABE Annual International Meeting \hfill 2024
-    \item Agricultural Genome to Phenome Initiative Scholarship \hfill 2024
-    \item Bill And Jane Fischer Vegetation Management Scholarship \hfill 2024
-    \item Member of SPIE Defense + Commercial Sensing \hfill 2024--Present
-    \item Peter J. Shields and Henry A. Jastro Research Award \hfill 2023
-    \item Dean's Distinguished Graduate Fellowship \hfill 2022
-    \item Member of ASABE (American Society of Agricultural and Biological Engineers) \hfill 2021--Present
-    \item First rank prize, Iran IoT and Computer Vision Competition \hfill 2020
+    \item First Rank, Excellence in Specialty Crops Award, Farm Robotics Challenge (Selected from 96 global teams) \hfill \daterange{2026}
+    \item ASABE Student Oral/Poster First Ranked Presentation Award, Plant, Animal, and Facility Systems (PAFS) Technical Community, ASABE Annual International Meeting \hfill \daterange{2026}
+    \item Ernest E. Hill Memorial Graduate Fellowship, UC Davis \hfill \daterange{2026--2027}
+    \item Walter Rosenberg Research Fellowship (GBSE Fellowship), UC Davis \hfill \daterange{2026}
+    \item Future Undergraduate Science Educators (FUSE) Program Scholarship \hfill \daterange{2025--Present}
+    \item Best Presentation Award, ASABE Annual International Meeting \hfill \daterange{2024}
+    \item Agricultural Genome to Phenome Initiative Scholarship \hfill \daterange{2024}
+    \item Bill And Jane Fischer Vegetation Management Scholarship \hfill \daterange{2024}
+    \item Member of SPIE Defense + Commercial Sensing \hfill \daterange{2024--Present}
+    \item Peter J. Shields and Henry A. Jastro Research Award \hfill \daterange{2023}
+    \item Dean's Distinguished Graduate Fellowship \hfill \daterange{2022}
+    \item Member of ASABE (American Society of Agricultural and Biological Engineers) \hfill \daterange{2021--Present}
+    \item First rank prize, Iran IoT and Computer Vision Competition \hfill \daterange{2020}
 \end{itemize}
 
-% Leadership and Service
 \section{Leadership and Service}
 
 \subsection{Leadership Positions}
 \begin{itemize}
-    \item Graduate Student Leader, UC Davis Team, Farm Robotic Challenge, UCANR Innovate \& AIFS \hfill 2025--Present
-    \item Vice President, Graduate Student Association, BAE Department, UC Davis \hfill 2024--Present
-    \item Representative, Graduate Student Association, BAE Department, UC Davis \hfill 2023--2024
-    \item Election Committee Member, Graduate Student Association, BAE Department \hfill 2025
+    \item Graduate Student Leader, UC Davis Team, Farm Robotic Challenge, UCANR Innovate \& AIFS \hfill \daterange{2025--Present}
+    \item Vice President, Graduate Student Association, BAE Department, UC Davis \hfill \daterange{2024--Present}
+    \item Representative, Graduate Student Association, BAE Department, UC Davis \hfill \daterange{2023--2024}
+    \item Election Committee Member, Graduate Student Association, BAE Department \hfill \daterange{2025}
 \end{itemize}
 
 \subsection{Conference Service}
 \begin{itemize}
-    \item Session Moderator, Session 328: ``Imaging Spectroscopy and Multimodal AI Systems for Automated Crop Quality Evaluation,'' ASABE Annual International Meeting, Indianapolis, IN \hfill July 15, 2026
+    \item Session Moderator, Session 328: ``Imaging Spectroscopy and Multimodal AI Systems for Automated Crop Quality Evaluation,'' ASABE Annual International Meeting, Indianapolis, IN \hfill \daterange{July 15, 2026}
 \end{itemize}
 
 \subsection{Mentorship}
 \begin{itemize}
-    \item Mentor, E-SEARCH Program, UC Davis (4 undergraduate students) \hfill 2024--Present
-    \item Mentor, AgTech Workshop (Drone \& IoT), AI Institute for Next Generation Food Systems \hfill 2023--Present
-    \item Mentor, Young Scholar Program, UC Davis (high school students) \hfill 2023
+    \item Mentor, E-SEARCH Program, UC Davis (4 undergraduate students) \hfill \daterange{2024--Present}
+    \item Mentor, AgTech Workshop (Drone \& IoT), AI Institute for Next Generation Food Systems \hfill \daterange{2023--Present}
+    \item Mentor, Young Scholar Program, UC Davis (high school students) \hfill \daterange{2023}
 \end{itemize}
 
 \subsection{Mentees' Research Posters}
 \begin{itemize}
-    \item Sun, V.J., \textbf{Narimani, M.R.} Deep Learning-Based Snow Monitoring in California Using Sentinel-2 Satellite Data. \href{https://engineering.ucdavis.edu/e-search}{\underline{ESEARCH}} Summer 2025.
-    \item Kumar, S., \textbf{Narimani, M.R.}, et al. Enhancing Orchard Management with Deep Learning: Tree Segmentation Using Geospatial SAM2 Model. \href{https://engineering.ucdavis.edu/e-search}{\underline{ESEARCH}} Fall 2024.
-    \item Richmond, N., \textbf{Narimani, M.R.}, et al. Global Vegetation and Climate Insights Portal (GVCIP). \href{https://engineering.ucdavis.edu/e-search}{\underline{ESEARCH}} Summer 2024.
-    \item Tran, Q., \textbf{Narimani, M.R.}, et al. Enhancing Wildfire Monitoring Through Remote Sensing. \href{https://engineering.ucdavis.edu/e-search}{\underline{ESEARCH}} Spring 2024.
+    \item Sun, V.J., \textbf{Narimani, M.R.} Deep Learning-Based Snow Monitoring in California Using Sentinel-2 Satellite Data. \href{https://engineering.ucdavis.edu/e-search}{ESEARCH} Summer 2025.
+    \item Kumar, S., \textbf{Narimani, M.R.}, et al. Enhancing Orchard Management with Deep Learning: Tree Segmentation Using Geospatial SAM2 Model. \href{https://engineering.ucdavis.edu/e-search}{ESEARCH} Fall 2024.
+    \item Richmond, N., \textbf{Narimani, M.R.}, et al. Global Vegetation and Climate Insights Portal (GVCIP). \href{https://engineering.ucdavis.edu/e-search}{ESEARCH} Summer 2024.
+    \item Tran, Q., \textbf{Narimani, M.R.}, et al. Enhancing Wildfire Monitoring Through Remote Sensing. \href{https://engineering.ucdavis.edu/e-search}{ESEARCH} Spring 2024.
 \end{itemize}
 
 \subsection{Editorial and Peer Review Activities}
 \textbf{Reviewer for the following journals:}
 \begin{itemize}
-    \item Weed Research (Wiley) \hfill 2026--Present
-    \item Scientific Reports (Springer Nature) \hfill 2024--Present
-    \item Journal of Agriculture and Food Research (Elsevier) \hfill 2024--Present
-    \item Journal of Food Science (Wiley) \hfill 2024--Present
-    \item Smart Agricultural Technology (Elsevier) \hfill 2024--Present
-    \item Computers and Electronics in Agriculture (Elsevier) \hfill 2024--Present
-    \item Information Processing in Agriculture (Elsevier) \hfill 2024--Present
-    \item Remote Sensing Applications: Society and Environment (Elsevier) \hfill 2024--Present
-    \item NJAS: Impact in Agricultural and Life Sciences (Taylor \& Francis) \hfill 2024--Present
+    \item Weed Research (Wiley) \hfill \daterange{2026--Present}
+    \item Scientific Reports (Springer Nature) \hfill \daterange{2024--Present}
+    \item Journal of Agriculture and Food Research (Elsevier) \hfill \daterange{2024--Present}
+    \item Journal of Food Science (Wiley) \hfill \daterange{2024--Present}
+    \item Smart Agricultural Technology (Elsevier) \hfill \daterange{2024--Present}
+    \item Computers and Electronics in Agriculture (Elsevier) \hfill \daterange{2024--Present}
+    \item Information Processing in Agriculture (Elsevier) \hfill \daterange{2024--Present}
+    \item Remote Sensing Applications: Society and Environment (Elsevier) \hfill \daterange{2024--Present}
+    \item NJAS: Impact in Agricultural and Life Sciences (Taylor \& Francis) \hfill \daterange{2024--Present}
 \end{itemize}
 
-
-
-% Media Coverage
 \section{Media Coverage}
 
-\textbf{Parasitic Weeds Threaten Tomato Plants on California Farms} - Featured in:
+\textbf{Parasitic Weeds Threaten Tomato Plants on California Farms} --- Featured in:
 \begin{itemize}
-    \item UC Davis Newsletter \href{https://www.ucdavis.edu/food/news/parasitic-weeds-threaten-tomato-plants-on-california-farms}{\underline{Read Article}}
-    \item UC Davis College of Agricultural and Environmental Sciences \href{https://caes.ucdavis.edu/news/parasitic-weeds-threaten-tomato-plants-california-farms}{\underline{Read Article}}
-    \item Daily Democrat Newspaper \href{https://www.dailydemocrat.com/2024/03/20/parasitic-weeds-threaten-tomato-plants-on-california-farms}{\underline{Read Article}}
-    \item Ag Alert Magazine \href{https://california-farm-bureau-publications.cfbf.com/view/617470051/8}{\underline{Read Article}}
-    \item Capital Press Newsletter \href{https://www.capitalpress.com/ag_sectors/research/the-enemy-underground-california-researchers-target-parasitic-weed/article_708c3668-613b-11ee-9e7f-137682d06e8c.html}{\underline{Read Article}}
-    \item Organic Growers Newsletter \href{https://organicgrower.info/news/researchers-fight-weeds-threatening-california-tomatoes}{\underline{Read Article}}
-    \item UC Davis Plant Sciences Newsletter \href{https://www.plantsciences.ucdavis.edu/news/parasitic-weeds-tomato-hanson}{\underline{Read Article}}
-    \item Tomato News \href{https://www.tomatonews.com/en/broomrape-parasitic-weeds-threaten-california-tomato-fields_2_2117.html}{\underline{Read Article}}
-    \item California Fruit and Vegetable \href{https://calfruitandveg.com/2024/04/29/read-2024-issue}{\underline{Read Article}}
+    \item UC Davis Newsletter \href{https://www.ucdavis.edu/food/news/parasitic-weeds-threaten-tomato-plants-on-california-farms}{Read}
+    \item UC Davis College of Agricultural and Environmental Sciences \href{https://caes.ucdavis.edu/news/parasitic-weeds-threaten-tomato-plants-california-farms}{Read}
+    \item Daily Democrat Newspaper \href{https://www.dailydemocrat.com/2024/03/20/parasitic-weeds-threaten-tomato-plants-on-california-farms}{Read}
+    \item Ag Alert Magazine \href{https://california-farm-bureau-publications.cfbf.com/view/617470051/8}{Read}
+    \item Capital Press Newsletter \href{https://www.capitalpress.com/ag_sectors/research/the-enemy-underground-california-researchers-target-parasitic-weed/article_708c3668-613b-11ee-9e7f-137682d06e8c.html}{Read}
+    \item Organic Growers Newsletter \href{https://organicgrower.info/news/researchers-fight-weeds-threatening-california-tomatoes}{Read}
+    \item UC Davis Plant Sciences Newsletter \href{https://www.plantsciences.ucdavis.edu/news/parasitic-weeds-tomato-hanson}{Read}
+    \item Tomato News \href{https://www.tomatonews.com/en/broomrape-parasitic-weeds-threaten-california-tomato-fields_2_2117.html}{Read}
+    \item California Fruit and Vegetable \href{https://calfruitandveg.com/2024/04/29/read-2024-issue}{Read}
 \end{itemize}
 
-\vspace{0.4cm}
-
-\noindent\textbf{First Rank, Excellence in Specialty Crops Award, Farm Robotics Challenge 2026} - Featured in:
+\vspace{0.35em}
+\noindent\textbf{First Rank, Excellence in Specialty Crops Award, Farm Robotics Challenge 2026} --- Featured in:
 \begin{itemize}
-    \item UCANR News Release (Awards at USA Plug and Play Summit) \href{https://ucanr.edu/blog/anr-news-releases/article/frc-winners-2026}{\underline{Read Article}}
-    \item Farm Robotics Challenge Official 2026 Results \href{https://www.farmroboticschallenge.ai/2026results}{\underline{View Results}}
-    \item Project BloomSense Official Video Entry \href{https://www.farmroboticschallenge.ai/2026results/v/uc-davis}{\underline{Watch Video}}
+    \item UCANR News Release (Awards at USA Plug and Play Summit) \href{https://ucanr.edu/blog/anr-news-releases/article/frc-winners-2026}{Read}
+    \item Farm Robotics Challenge Official 2026 Results \href{https://www.farmroboticschallenge.ai/2026results}{Results}
+    \item Project BloomSense Official Video Entry \href{https://www.farmroboticschallenge.ai/2026results/v/uc-davis}{Video}
 \end{itemize}
 
-\vfill
-
+\vspace{0.8em}
 \begin{center}
-\textit{Last updated: November 13, 2026}
+{\color{aggiegold}\rule{0.18\textwidth}{1.6pt}}\\[0.4em]
+{\small\color{muted}\textit{Last updated: December 14, 2026}}
 \end{center}
 
 \end{document}

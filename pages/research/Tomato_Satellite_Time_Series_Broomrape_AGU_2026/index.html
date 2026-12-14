@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping | Mohammadreza Narimani</title>
+    <meta name="description" content="Mohammadreza Narimani (UC Davis) maps branched broomrape risk in California tomato fields with phenology-aware Sentinel-2 time series, growing degree days (GDD), and dual LSTM GeoAI. AGU 2026 poster—96% development and 83.3% independent accuracy across statewide screening.">
+    <meta name="keywords" content="Mohammadreza Narimani, branched broomrape tomato AGU 2026, Phelipanche ramosa Sentinel-2 time series, phenology-aware thermal-time GeoAI, GDD LSTM broomrape risk mapping, California processing tomato parasitic weed, UC Davis Digital Agriculture Lab">
+    <meta name="author" content="Mohammadreza Narimani">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large">
+    <meta name="citation_title" content="Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields">
+    <meta name="citation_author" content="Narimani, Mohammadreza">
+    <meta name="citation_author" content="Pourreza, Alireza">
+    <meta name="citation_author" content="Farajpoor, Parastoo">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="AGU Annual Meeting 2026">
+    <link rel="canonical" href="https://mohammadrezanarimaniucdavis.github.io/pages/research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/">
+    <link rel="author" href="https://mohammadrezanarimaniucdavis.github.io/">
+    <meta property="og:title" content="Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping">
+    <meta property="og:description" content="Sentinel-2 time series aligned in growing degree days and dual LSTM GeoAI screen California tomato fields for branched broomrape risk. Presented at AGU 2026.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mohammadrezanarimaniucdavis.github.io/pages/research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/">
+    <meta property="og:site_name" content="Mohammadreza Narimani">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:author" content="Mohammadreza Narimani">
+    <meta property="og:image" content="https://mohammadrezanarimaniucdavis.github.io/assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_With_Poster_Logo.jpeg">
+    <meta property="og:image:alt" content="Mohammadreza Narimani at AGU 2026 Advancing Earth and Space Sciences conference presenting tomato broomrape GeoAI research">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thermal-Time GeoAI for Branched Broomrape Risk Mapping | AGU 2026">
+    <meta name="twitter:description" content="Mohammadreza Narimani's AGU 2026 research: Sentinel-2 GDD-aligned time series and dual LSTM models for statewide tomato broomrape triage.">
+    <meta name="twitter:image" content="https://mohammadrezanarimaniucdavis.github.io/assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_With_Poster_Logo.jpeg">
+    <meta name="twitter:image:alt" content="Mohammadreza Narimani at AGU 2026 with conference logo backdrop">
+    <link rel="icon" href="../../../assets/icons/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../../assets/css/main.css">
+    <style>
+        .research-hero {
+            background: linear-gradient(135deg, #0b1d3a 0%, #1a3a6b 48%, #2e7d32 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(11, 29, 58, 0.25);
+        }
+        .research-hero h1 {
+            color: white;
+            margin: 0 0 1rem;
+            line-height: 1.25;
+        }
+        .research-hero p {
+            color: white;
+            margin: 0.35rem 0;
+        }
+        .paper-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.4rem;
+        }
+        .paper-actions .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .stat-card {
+            background: var(--light-bg);
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 1.1rem;
+            text-align: center;
+        }
+        .stat-value {
+            color: var(--primary-color);
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            color: var(--accent-color);
+            font-size: 0.88rem;
+        }
+        .key-message {
+            background: linear-gradient(135deg, #eef6ff 0%, #edf8ef 100%);
+            border-left: 5px solid #2e7d32;
+            border-radius: 8px;
+            padding: 1.25rem 1.4rem;
+            margin: 1.5rem 0;
+        }
+        .research-figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .research-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+        .research-figure figcaption {
+            color: var(--accent-color);
+            font-size: 0.92rem;
+            font-style: italic;
+            margin-top: 0.7rem;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: stretch;
+            margin: 1.5rem 0;
+        }
+        .photo-grid figure {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            text-align: center;
+        }
+        .photo-grid img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+        .photo-grid figcaption {
+            color: var(--accent-color);
+            font-size: 0.88rem;
+            font-style: italic;
+            margin-top: 0.55rem;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        .results-table th,
+        .results-table td {
+            border-bottom: 1px solid #d8dee5;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .results-table th {
+            background: var(--primary-color);
+            color: white;
+        }
+        .results-table td:last-child {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+        @media (max-width: 760px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            .photo-grid img {
+                height: auto;
+                object-fit: contain;
+            }
+            .research-hero {
+                padding: 1.35rem;
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields",
+        "author": [
+            {
+                "@type": "Person",
+                "name": "Mohammadreza Narimani",
+                "url": "https://mohammadrezanarimaniucdavis.github.io/",
+                "sameAs": [
+                    "https://scholar.google.com/citations?user=BV95fNoAAAAJ",
+                    "https://www.linkedin.com/in/mohammadreza-narimani/",
+                    "https://github.com/MohammadrezaNarimaniUCDavis"
+                ],
+                "affiliation": {"@type": "CollegeOrUniversity", "name": "University of California, Davis"}
+            },
+            {"@type": "Person", "name": "Alireza Pourreza"},
+            {"@type": "Person", "name": "Parastoo Farajpoor"}
+        ],
+        "affiliation": {"@type": "Organization", "name": "University of California, Davis"},
+        "datePublished": "2026",
+        "dateModified": "2026-12-14",
+        "url": "https://mohammadrezanarimaniucdavis.github.io/pages/research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/",
+        "mainEntityOfPage": "https://mohammadrezanarimaniucdavis.github.io/pages/research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/",
+        "keywords": ["branched broomrape", "Phelipanche ramosa", "Sentinel-2", "growing degree days", "LSTM", "GeoAI", "tomato", "phenology", "thermal time", "California agriculture"],
+        "about": [
+            {"@type": "Thing", "name": "Parasitic weed remote sensing"},
+            {"@type": "Thing", "name": "Satellite time-series analysis"},
+            {"@type": "Thing", "name": "Precision agriculture"}
+        ],
+        "image": [
+            "https://mohammadrezanarimaniucdavis.github.io/assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_With_Poster_Logo.jpeg",
+            "https://mohammadrezanarimaniucdavis.github.io/assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_Tomato_Broomrape_Satellite_Time_Series_Poster.png"
+        ],
+        "description": "Phenology-aware Sentinel-2 time series aligned in growing degree days with dual class-conditional LSTM GeoAI for branched broomrape risk mapping in California processing tomato fields. Presented at AGU 2026.",
+        "isPartOf": {
+            "@type": "Event",
+            "name": "AGU Annual Meeting 2026",
+            "organizer": {"@type": "Organization", "name": "American Geophysical Union"}
+        }
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="../../../index.html" class="logo">
+                    <img src="../../../assets/icons/favicon.png" alt="Logo">
+                    <span>Research</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../../../index.html">Home</a></li>
+                    <li><a href="../../about/">About Me</a></li>
+                    <li><a href="../">Research</a></li>
+                    <li><a href="../../teaching/">Teaching</a></li>
+                    <li><a href="../../apps/">Apps</a></li>
+                    <li><a href="../../blogs/">Blogs</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+                    <div class="hamburger"><span></span><span></span><span></span></div>
+                </button>
+                <div class="mobile-dropdown" id="mobileDropdown">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../about/">About Me</a>
+                    <a href="../">Research</a>
+                    <a href="../../teaching/">Teaching</a>
+                    <a href="../../apps/">Apps</a>
+                    <a href="../../blogs/">Blogs</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content">
+            <div class="container">
+                <div class="research-hero">
+                    <h1>🛰️ Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields</h1>
+                    <p><strong>Mohammadreza Narimani</strong>, Alireza Pourreza, and Parastoo Farajpoor</p>
+                    <p><strong>AGU Annual Meeting 2026</strong> · American Geophysical Union · Advancing Earth and Space Sciences</p>
+                    <p>Digital Agriculture Laboratory · Department of Biological and Agricultural Engineering · University of California, Davis</p>
+                    <div class="paper-actions">
+                        <a class="contact-btn" href="https://www.digitalaglab.com/BroomrapeDetector" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-desktop"></i> Broomrape Detector App
+                        </a>
+                        <a class="contact-btn" href="https://digitalag.ucdavis.edu/" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-flask"></i> Digital Ag Lab
+                        </a>
+                    </div>
+                </div>
+
+                <section class="section" aria-labelledby="agu-presentation">
+                    <h2 class="section-title" id="agu-presentation"><i class="fas fa-people-group"></i> Presented at AGU 2026</h2>
+                    <p>I presented this research at the <strong>AGU Annual Meeting 2026</strong> (American Geophysical Union). The poster asks a practical Earth-observation question: can <strong>Sentinel-2 time series</strong> aligned in <strong>thermal time</strong> (growing degree days) support early, statewide triage of branched broomrape risk in California processing tomato fields?</p>
+                    <div class="photo-grid">
+                        <figure>
+                            <img src="../../../assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_With_Poster_Logo.jpeg"
+                                 alt="Mohammadreza Narimani at AGU 2026 Advancing Earth and Space Sciences conference standing behind the AGU logo backdrop"
+                                 width="1024" height="768">
+                            <figcaption>Mohammadreza Narimani at AGU 2026 — Advancing Earth and Space Sciences.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="../../../assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_Explaining_Poster_Tomato_Broomrape_Detection.jpeg"
+                                 alt="Mohammadreza Narimani explaining phenology-aware thermal-time GeoAI for branched broomrape risk mapping to attendees at AGU 2026 poster session"
+                                 width="1024" height="768" loading="lazy">
+                            <figcaption>Discussing GDD-aligned Sentinel-2 trajectories and dual LSTM risk indices during the poster session.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-seedling"></i> Why Broomrape Needs Thermal-Time GeoAI</h2>
+                    <p>Branched broomrape (<em>Phelipanche ramosa</em>) is a chlorophyll-deficient parasitic weed that attacks processing tomatoes underground. Early infestation is hard to see from above, yet each plant can produce hundreds of thousands of long-lived seeds—so delayed detection compounds statewide risk.</p>
+                    <p>For searches on <strong>branched broomrape Sentinel-2</strong>, <strong>tomato parasitic weed GeoAI</strong>, or <strong>GDD-aligned satellite time series</strong>, this AGU 2026 study by <strong>Mohammadreza Narimani</strong>, Alireza Pourreza, and Parastoo Farajpoor (UC Davis) builds a phenology-aware workflow that compares fields in biological time rather than calendar dates alone.</p>
+                    <div class="key-message">
+                        <strong>Research objective:</strong> construct a Sentinel-2 + growing-degree-day (GDD) pipeline with dual class-conditional LSTM models that score each field as healthy-like or broomrape-like for early seasonal triage and statewide screening.
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-database"></i> Study System and Data</h2>
+                    <p>Development used <strong>75 field-years (2021–2024)</strong> with known infestation status, and <strong>30 fields</strong> held out for independent testing. Inputs include Sentinel-2 Level-2A 12-band imagery and Open-Meteo temperature records for thermal-time accumulation.</p>
+                    <div class="stats-grid" aria-label="Study summary">
+                        <div class="stat-card"><span class="stat-value">75</span><span class="stat-label">Field-years for development</span></div>
+                        <div class="stat-card"><span class="stat-value">30</span><span class="stat-label">Independent test fields</span></div>
+                        <div class="stat-card"><span class="stat-value">12</span><span class="stat-label">Sentinel-2 L2A bands</span></div>
+                        <div class="stat-card"><span class="stat-value">~4,600</span><span class="stat-label">Statewide fields screened (2024)</span></div>
+                        <div class="stat-card"><span class="stat-value">~237k</span><span class="stat-label">Acres of processing tomato</span></div>
+                        <div class="stat-card"><span class="stat-value">GDD</span><span class="stat-label">Thermal-time alignment</span></div>
+                    </div>
+                    <p>The end-to-end workflow moves from Sentinel-2 time series → EVI-based canopy masking → GDD alignment → PCA trajectories → dual LSTM models → field-median decision.</p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-clock"></i> Phenology Extraction and Thermal-Time Alignment</h2>
+                    <p>Calendar dates misalign fields that were transplanted on different days or that experienced different heat accumulation. We therefore reconstruct seasonal EVI trajectories, accumulate daily temperatures into <strong>growing degree days</strong>, and resample satellite features onto a shared GDD axis so healthy and infested trajectories can be compared at equivalent developmental stages.</p>
+                    <p>This thermal-time framing is central to early risk signals: separation between classes strengthens near roughly <strong>1000 GDD</strong>, while decisions stabilize around <strong>2500 GDD</strong> as the season progresses.</p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-network-wired"></i> Dual Class-Conditional LSTM Framework</h2>
+                    <p>Instead of a single binary classifier, we train two LSTM autoencoders: one on healthy-field trajectories (<em>X<sub>H</sub></em>) and one on broomrape-infested trajectories (<em>X<sub>B</sub></em>). Each model yields an empirical membership probability (<em>P<sub>H</sub></em>, <em>P<sub>B</sub></em>). A signed risk index</p>
+                    <p style="text-align: center; font-size: 1.15rem; margin: 1rem 0;"><strong><em>I</em> = (<em>P<sub>H</sub></em> − <em>P<sub>B</sub></em>) / √2</strong></p>
+                    <p>summarizes the contrast: positive values indicate healthy-like behavior; negative values indicate broomrape-like behavior. Field-level decisions use the median of pixel-scale scores, supporting both early screening and end-of-season maps.</p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Key Results</h2>
+                    <p>On labeled development data the workflow reached <strong>96.0% accuracy</strong>. On the independent hold-out set it retained <strong>83.3% accuracy</strong>—strong enough for operational triage when combined with uncertain / review bins rather than forced hard labels on every field.</p>
+                    <table class="results-table">
+                        <thead>
+                            <tr><th>Evaluation</th><th>Result</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Development accuracy</td><td>96.0%</td></tr>
+                            <tr><td>Independent test accuracy</td><td>83.3%</td></tr>
+                            <tr><td>Early separation signal</td><td>~1000 GDD</td></tr>
+                            <tr><td>Stable seasonal decisions</td><td>~2500 GDD</td></tr>
+                            <tr><td>Statewide 2024 screening</td><td>~4,600 fields (~237,000 acres)</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Pixel-scale seasonal heatmaps show how the signed index evolves within a field; statewide maps color fields as healthy-like, uncertain, or broomrape-like for Central Valley processing-tomato acreage.</p>
+                    <div class="key-message">
+                        <strong>Practical takeaway:</strong> aligning satellite trajectories in thermal time and scoring them with dual LSTM models enables early, scalable broomrape risk screening—while uncertain classes keep false confidence from other stressors in check.
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-image"></i> Explore the AGU 2026 Poster</h2>
+                    <p>The full poster summarizes background, GDD alignment, dual LSTM architecture, early-season separation, pixel-scale screening, statewide 2024 maps, limitations (weak pixel labels; other stressors), and outlook toward georeferenced infestation measurements and interactive farm scouting.</p>
+                    <figure class="research-figure">
+                        <img src="../../../assets/Research/Tomato_Satellite_Time_Series_Broomrape_AGU_2026/Assets/Mohammadreza_Narimani_AGU_2026_Tomato_Broomrape_Satellite_Time_Series_Poster.png"
+                             alt="Full AGU 2026 research poster by Mohammadreza Narimani, Alireza Pourreza, and Parastoo Farajpoor: Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields using Sentinel-2 and dual LSTM models"
+                             title="AGU 2026 poster — Tomato Broomrape Sentinel-2 Thermal-Time GeoAI"
+                             width="2400" height="1800" loading="lazy">
+                        <figcaption>AGU 2026 poster: Sentinel-2 time series, GDD alignment, dual LSTM risk index, and statewide California tomato screening.</figcaption>
+                    </figure>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-quote-left"></i> Citation</h2>
+                    <div style="background: var(--light-bg); padding: 1.5rem; border-left: 4px solid var(--secondary-color); border-radius: 5px;">
+                        <p><strong>Narimani, M., Pourreza, A., &amp; Farajpoor, P.</strong> (2026). Phenology-Aware Thermal-Time GeoAI for Branched Broomrape Risk Mapping in Tomato Fields. Poster presented at the <em>AGU Annual Meeting 2026</em>, American Geophysical Union.</p>
+                        <div class="paper-actions">
+                            <a class="contact-btn" href="https://www.digitalaglab.com/BroomrapeDetector" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-external-link-alt"></i> Explore the Broomrape Detector
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" style="text-align: center;">
+                    <h2 class="section-title"><i class="fas fa-envelope"></i> Contact</h2>
+                    <p><strong>Mohammadreza Narimani</strong><br><em>PhD Candidate, University of California, Davis</em></p>
+                    <p>📧 <a href="mailto:mnarimani@ucdavis.edu" style="color: var(--primary-color); text-decoration: none;">mnarimani@ucdavis.edu</a> &nbsp;|&nbsp; 🎓 <a href="https://scholar.google.com/citations?user=BV95fNoAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color); text-decoration: none;">Google Scholar</a></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Mohammadreza Narimani</div>
+                <div class="footer-text">Personal Website 2026</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>
